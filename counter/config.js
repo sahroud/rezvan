@@ -1,5 +1,11 @@
-/* Set this once after the Cloudflare Worker is deployed.
- * Example: window.SAHROUD_COUNTER_API = "https://your-worker.workers.dev";
- * Keep this file public: it contains no secret.
+/* SAHROUD COUNTER configuration for Tasbih.
+ * The API remains disabled until the existing Cloudflare counter Worker
+ * and its D1 database are verified as deployed and operational.
+ * This public file must never contain secrets.
  */
-window.SAHROUD_COUNTER_API = "";
+window.SAHROUD_COUNTER_CONFIG = {
+  apiBase: "",
+  appId: "tasbih",
+  appName: "SAHROUD TASBIH",
+  version: "1.1.0"
+};
