@@ -1,6 +1,6 @@
-/* SAHROUD COUNTER shared client v1
+/* SAHROUD COUNTER shared client v1.1
  * No GPS. City/country are inferred at the edge from request metadata.
- * Analytics runs only after explicit opt-in.
+ * Analytics runs only after explicit opt-in for this app.
  */
 (function () {
   "use strict";
@@ -8,9 +8,10 @@
   const API = String(cfg.apiBase || window.SAHROUD_COUNTER_API || "").replace(/\/$/, "");
   const APP_ID = String(cfg.appId || "unknown").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 48);
   const APP_NAME = String(cfg.appName || APP_ID).slice(0, 80);
-  const CONSENT_KEY = "sahroud_counter_consent_v1";
-  const VISITOR_KEY = "sahroud_counter_visitor_v1";
-  const SESSION_KEY = "sahroud_counter_session_v1";
+  const KEY_SUFFIX = "_" + APP_ID;
+  const CONSENT_KEY = "sahroud_counter_consent_v1" + KEY_SUFFIX;
+  const VISITOR_KEY = "sahroud_counter_visitor_v1" + KEY_SUFFIX;
+  const SESSION_KEY = "sahroud_counter_session_v1" + KEY_SUFFIX;
   if (!API || !/^https:\/\//i.test(API)) return;
 
   function id() {
@@ -51,7 +52,7 @@
     const title = document.createElement("strong");
     title.textContent = "بهبود نرم‌افزارهای SAHROUD";
     const p = document.createElement("p");
-    p.textContent = "در صورت موافقت، آمار ناشناس استفاده از این نرم‌افزار ثبت می‌شود. شهر و کشور فقط از طریق اطلاعات تقریبی اتصال اینترنت تشخیص داده می‌شود؛ GPS و مختصات دقیق دریافت یا ذخیره نمی‌شود. استفاده از نرم‌افزار بدون پذیرش آمارگیری نیز ممکن است.";
+    p.textContent = "در صورت موافقت، آمار استفاده این نرم‌افزار با یک شناسه تصادفی مستعار ثبت می‌شود تا بازدیدهای تکراری قابل شمارش باشند. نام، شماره تلفن و GPS دریافت نمی‌شود؛ شهر و کشور ممکن است به‌صورت تقریبی از اطلاعات اتصال اینترنت تشخیص داده شود. استفاده از نرم‌افزار بدون پذیرش آمارگیری نیز ممکن است. این انتخاب فقط برای همین نرم‌افزار ذخیره می‌شود.";
     p.style.margin = "7px 0 12px";
     const actions = document.createElement("div");
     actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
@@ -86,7 +87,7 @@
       if (localStorage.getItem(CONSENT_KEY) === "yes") collect(name);
     },
     status: function () {
-      return { configured: true, consent: localStorage.getItem(CONSENT_KEY) || "pending", appId: APP_ID };
+      return { configured: !!API, consent: localStorage.getItem(CONSENT_KEY) || "pending", appId: APP_ID };
     }
   };
 
